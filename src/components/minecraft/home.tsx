@@ -35,7 +35,7 @@ export function MinecraftHome() {
     <div className="mc-title-wrap">
       <div className="mc-logo" aria-hidden="true">
         <Image src="/minecraft/logo.svg" alt="" width={1600} height={352} priority unoptimized draggable={false} />
-        <span className="mc-splash" ref={splash} style={{ "--splash-scale": splashScale } as CSSProperties}>CSE@TIET</span>
+        <span className="mc-splash" ref={splash} style={{ "--splash-scale": splashScale } as CSSProperties}>Hiiiiii!</span>
       </div>
     </div>
     <nav className="mc-main-menu" aria-label="Portfolio">
