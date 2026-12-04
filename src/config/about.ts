@@ -10,6 +10,7 @@ export const aboutConfig = {
   portraits: [
     { src: "/assets/about-portrait.jpg", width: 962, height: 1386, position: "50% 56%", alt: "Harshdeep Athawale in a blazer, taking a mirror selfie" },
     { src: "/assets/about-portrait-2.jpg", width: 1448, height: 1086, position: "66% 22%", alt: "Harshdeep Athawale smiling with headphones around his neck" },
+    { src: "/assets/about-portrait-3.jpg", width: 900, height: 1600, position: "50% 30%", alt: "Harshdeep Athawale in a black hoodie, looking at the camera" },
   ],
   portrait: {
     src: "/assets/about-portrait.jpg",
