@@ -1,0 +1,10 @@
+# Cloudflare static asset headers (served without running the worker).
+
+# Next.js build output: file names contain a content hash, so they never change.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Game textures, fonts, panorama, sounds and icons. These rarely change;
+# give a replaced file a new name if it must update for everyone at once.
+/minecraft/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

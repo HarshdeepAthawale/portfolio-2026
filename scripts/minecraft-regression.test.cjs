@@ -50,13 +50,28 @@ test("an already-open homepage follows motion changes in a second tab", () => {
 test("the actual panorama loop rotates at reference speed, pauses, and resumes", async () => {
   const host = { clientWidth: 1280, clientHeight: 720, appendChild() {} };
   const frames = new Map();
-  const textures = [];
-  const document = { hidden: false };
+  const images = [];
+  const transforms = [];
+  let removed = false;
+  const document = {
+    hidden: false,
+    createElement() {
+      const node = { className: "", appendChild() {}, remove() { removed = true; } };
+      node.style = new Proxy({}, {
+        set(target, key, value) {
+          if (key === "transform" && node.className === "mc-panorama-camera") transforms.push(value);
+          target[key] = value;
+          return true;
+        },
+      });
+      return node;
+    },
+  };
+  class Image { constructor() { images.push(this); } }
   const window = new EventTarget();
   let nextFrame = 0;
   let now = 0;
   let cursor = 0;
-  let renderer;
   const hooks = [];
   const pendingEffects = [];
   const react = {
@@ -75,37 +90,11 @@ test("the actual panorama loop rotates at reference speed, pauses, and resumes",
       });
     },
   };
-  const three = {
-    WebGLRenderer: class {
-      constructor() {
-        renderer = this;
-        this.angles = [];
-        this.domElement = Object.assign(new EventTarget(), { style: {}, remove() {} });
-      }
-      setPixelRatio() {}
-      setSize() {}
-      render(scene, camera) { this.angles.push(camera.rotation.y); }
-      dispose() { this.disposed = true; }
-    },
-    Scene: class { add() {} },
-    PerspectiveCamera: class {
-      constructor() { this.rotation = { x: 0, y: 0 }; }
-      updateProjectionMatrix() {}
-    },
-    TextureLoader: class {
-      load(url, onLoad) { textures.push(onLoad); return { dispose() {} }; }
-    },
-    MeshBasicMaterial: class { constructor(options) { Object.assign(this, options); } dispose() {} },
-    BoxGeometry: class { dispose() {} },
-    Mesh: class {},
-    BackSide: 1,
-    SRGBColorSpace: "srgb",
-  };
   const { Panorama } = loadTypeScript("src/components/minecraft/panorama.tsx", {
-    document, window, devicePixelRatio: 1, performance: { now: () => now },
+    document, window, Image, performance: { now: () => now },
     requestAnimationFrame(callback) { const id = ++nextFrame; frames.set(id, callback); return id; },
     cancelAnimationFrame(id) { frames.delete(id); },
-  }, { react, three });
+  }, { react });
 
   const render = reduced => {
     cursor = 0;
@@ -120,32 +109,36 @@ test("the actual panorama loop rotates at reference speed, pauses, and resumes",
       callbacks.forEach(callback => callback(now));
     }
   };
+  const yaw = () => -Number(/rotateY\((-?[\d.e+-]+)rad\)/.exec(transforms.at(-1))[1]);
 
   render(true);
   await new Promise(setImmediate);
-  assert.equal(textures.length, 6);
-  textures.forEach(onLoad => onLoad());
+  assert.equal(images.length, 6);
+  tick(5);
+  assert.equal(transforms.length, 0, "nothing is shown until every face has loaded");
+  images.forEach(image => image.onload());
   tick(10);
-  assert.equal(renderer.angles.length, 1, "Reduced mode paints a still frame");
+  assert.equal(transforms.length, 1, "Reduced mode paints a still frame");
   render(false);
   tick(120);
-  assert.ok(Math.abs(renderer.angles.at(-1) - 120 * 0.034 * 0.04) < 1e-9);
-  const activeFrames = renderer.angles.length;
+  assert.ok(Math.abs(yaw() - 120 * 0.034 * 0.04) < 1e-9);
+  const activeFrames = transforms.length;
   render(true);
   tick(30);
-  assert.equal(renderer.angles.length, activeFrames);
+  assert.equal(transforms.length, activeFrames);
   render(false);
   tick(1);
-  assert.equal(renderer.angles.length, activeFrames + 1);
+  assert.equal(transforms.length, activeFrames + 1);
   document.hidden = true;
   tick(30);
-  assert.equal(renderer.angles.length, activeFrames + 1, "hidden tabs do not waste rendering work");
+  assert.equal(transforms.length, activeFrames + 1, "hidden tabs do not waste rendering work");
   document.hidden = false;
   tick(1);
-  assert.equal(renderer.angles.length, activeFrames + 2);
+  assert.equal(transforms.length, activeFrames + 2);
   hooks.forEach(hook => hook.cleanup?.());
-  assert.equal(renderer.disposed, true);
+  assert.equal(removed, true);
   assert.equal(frames.size, 0);
+  assert.ok(images.every(image => image.onload === null), "late image loads are ignored after unmount");
 });
 
 test("smooth panes preserve native input and release Lenis when motion is reduced", async () => {

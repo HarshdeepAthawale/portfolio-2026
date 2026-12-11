@@ -16,7 +16,7 @@
 .minecraft-root ::selection{background:#5656a6;color:#fff}
 .minecraft-root :where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid #ffff55;outline-offset:2px}
 .mc-panorama{position:absolute;inset:0;z-index:-3;background:#697a9e url('/minecraft/panorama/panorama_0_1k.jpg') center/cover no-repeat;pointer-events:none}
-.mc-panorama canvas{display:block;width:100%;height:100%;transition:opacity .5s}
+.mc-panorama-scene{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s}.mc-panorama-camera{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}.mc-panorama-face{position:absolute;left:-512px;top:-512px;width:1024px;height:1024px;background:center/100% 100% no-repeat}
 .mc-world-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(0,0,0,.4)}
 .mc-inner-world .mc-world-shade{background:rgba(0,0,0,.79)}
 .mc-skip-link{position:absolute;top:8px;left:8px;z-index:1001;transform:translateY(-180%);background:#000;color:#ffff55;padding:8px}
