@@ -10,18 +10,17 @@
     "locationLong": "San Francisco, California (Remote)",
     "working": true,
     "details": [
-      "Reports to enterprise programs - Goldman Sachs, Adobe, Netflix, Anduril, Flipkart, Cloudflare, OPPO.",
-      "Headlined by an authentication bypass (CVSS 8.6) in Netflix's Law Enforcement Portal, plus an Anduril subdomain takeover (CVSS 8.2) via dangling Mailgun CNAME enabling email spoofing/interception.",
-      "Infra & supply-chain bugs: build-pipeline RCE, Flipkart/Myntra source maps leaking OAuth secrets, GS Akamai WAF bypass to admin routes.",
+      "Submitted 35+ vulnerability reports to Goldman Sachs, Adobe, Netflix, Anduril, Flipkart, Cloudflare, and OPPO.",
       "Critical (CVSS 9.1) unauthenticated GraphQL on Red Bull's Batalla staging - real production-mirrored user data leaked with zero credentials, including a genuine @redbull.com email in the records.",
       "Unauthenticated Coca-Cola API exposing 892 staff records with write access to a production database, plus hardcoded OAuth secrets at Superdrug risking NHS patient data.",
-      "NVIDIA subdomain takeover (CVSS 7.5) serving gambling content - recognized on the Intigriti Hall of Fame with 4 severity badges."
+      "NVIDIA subdomain takeover (CVSS 7.5) serving gambling content - recognized on the Intigriti Hall of Fame with 4 severity badges.",
+      "Found an authentication bypass (CVSS 8.6) in Netflix's Law Enforcement Portal and an Anduril subdomain takeover (CVSS 8.2) via a dangling Mailgun CNAME enabling email spoofing and interception.",
+      "Found infra and supply-chain bugs: a build-pipeline RCE, leaked OAuth secrets via Flipkart/Myntra source maps, and a Goldman Sachs Akamai WAF bypass reaching admin routes."
     ],
     "tech": [
       "Report Writing",
       "Web Application Security",
-      "Burp Suite",
-      "CVSS 3.1"
+      "Burp Suite"
     ]
   },
   {
@@ -85,7 +84,7 @@
     "details": [
       "Identified and remediated IDOR, SQL injection, authentication bypass, and RCE vulnerabilities across REST APIs and authentication flows, securing a platform serving 5K+ users.",
       "Performed adversarial security testing of agentic AI workflows, uncovering prompt injection, tool misuse, and insecure function-calling flaws in LLM-integrated applications.",
-      "Automated security regression testing in CI/CD using API fuzzing and authorization checks, so every change was scanned before reaching production."
+      "Automated security regression testing in CI/CD using API fuzzing and authorization checks on every change."
     ],
     "tech": [
       "API Security",
