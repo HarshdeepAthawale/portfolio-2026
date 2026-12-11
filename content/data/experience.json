@@ -13,7 +13,7 @@
       "Submitted 35+ vulnerability reports to Goldman Sachs, Adobe, Netflix, Anduril, Flipkart, Cloudflare, and OPPO.",
       "Critical (CVSS 9.1) unauthenticated GraphQL on Red Bull's Batalla staging - real production-mirrored user data leaked with zero credentials, including a genuine @redbull.com email in the records.",
       "Unauthenticated Coca-Cola API exposing 892 staff records with write access to a production database, plus hardcoded OAuth secrets at Superdrug risking NHS patient data.",
-      "NVIDIA subdomain takeover (CVSS 7.5) serving gambling content - recognized on the Intigriti Hall of Fame with 4 severity badges.",
+      "NVIDIA subdomain takeover (CVSS 7.5) serving gambling content.",
       "Found an authentication bypass (CVSS 8.6) in Netflix's Law Enforcement Portal and an Anduril subdomain takeover (CVSS 8.2) via a dangling Mailgun CNAME enabling email spoofing and interception.",
       "Found infra and supply-chain bugs: a build-pipeline RCE, leaked OAuth secrets via Flipkart/Myntra source maps, and a Goldman Sachs Akamai WAF bypass reaching admin routes."
     ],
