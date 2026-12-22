@@ -505,11 +505,11 @@ export const scrapbook: ScrapbookVolume = {
           subtitle: 'defenses that breaking things taught me',
           right: { title: 'Projects', continued: true },
           items: [
-            { type: 'picture', id: 'waf-architecture', src: `${S}waf-architecture.jpg`, title: 'The transformer WAF architecture', kind: 'print', page: 'left', x: 7, y: 27, w: 40, tilt: -3, label: 'Transformer WAF', href: '/work/ai-waf-pipeline/' },
+            { type: 'picture', id: 'waf-architecture', src: `${S}waf-architecture.jpg`, title: 'The transformer WAF architecture', kind: 'print', page: 'left', x: 7, y: 37, w: 37, tilt: -3, label: 'Transformer WAF', href: '/work/ai-waf-pipeline/' },
             { type: 'text', text: "**96%** detection on 675 real payloads, against __46%__ for ModSecurity", page: 'left', x: 52, y: 32, w: 42, tilt: 2, size: 5.4 },
             { type: 'doodle', shape: 'arrow', color: RED_PEN, page: 'left', x: 54, y: 66, w: 16, tilt: 160 },
-            { type: 'picture', id: 'deepfake-screen', src: `${P}deepfake-detection-laptop.jpg`, title: 'Deepfake Detection: the media scanner', kind: 'print', page: 'left', x: 9, y: 88, w: 62, tilt: 2, label: 'Deepfake Detection', href: '/work/deepfake-detection/' },
-            { type: 'tape', pattern: 'grid', color: SKY, page: 'left', x: 30, y: 86, w: 20, tilt: -4 },
+            { type: 'picture', id: 'deepfake-screen', src: `${P}deepfake-detection-laptop.jpg`, title: 'Deepfake Detection: the media scanner', kind: 'print', page: 'left', x: 9, y: 92, w: 62, tilt: 2, label: 'Deepfake Detection', href: '/work/deepfake-detection/' },
+            { type: 'tape', pattern: 'grid', color: SKY, page: 'left', x: 30, y: 90, w: 20, tilt: -4 },
 
             { type: 'picture', id: 'harness-screen', src: `${P}security-harness-laptop.png`, title: 'Security Harness on GitHub', kind: 'print', page: 'right', x: 8, y: 24, w: 64, tilt: -2, label: 'Security Harness', href: '/work/security-harness/' },
             { type: 'text', text: "it __never__ reports a bug it hasn't !!reproduced!!", page: 'right', x: 10, y: 72, w: 80, tilt: -1, size: 5.6 },
@@ -530,13 +530,13 @@ export const scrapbook: ScrapbookVolume = {
           subtitle: 'hackathons, and a few firsts',
           right: { title: 'Judging', subtitle: 'and an Innovation Award' },
           items: [
-            { type: 'picture', id: 'niohack', src: `${S}niohack.jpg`, title: 'Team INCOGNITO winning NioHack 2026', kind: 'print', page: 'left', x: 8, y: 27, w: 70, tilt: -2, label: 'NioHack 2026, 1st of 120+' },
+            { type: 'picture', id: 'niohack', src: `${S}niohack.jpg`, title: 'Team INCOGNITO winning NioHack 2026', kind: 'print', page: 'left', x: 8, y: 31, w: 64, tilt: -2, label: 'NioHack 2026, 1st of 120+' },
             { type: 'picture', id: 'psb-stage', src: `${S}psb-stage.jpg`, title: 'PSB Hackathon Series 2026, national 1st runner-up', kind: 'print', page: 'left', x: 6, y: 86, w: 52, tilt: 3, label: 'PSB, national runner-up' },
             { type: 'picture', id: 'psb-cheque', src: `${S}psb-cheque.jpg`, title: 'The INR 3,00,000 prize cheque', kind: 'print', page: 'left', x: 60, y: 92, w: 34, tilt: -6 },
             { type: 'doodle', shape: 'star', color: RED_PEN, page: 'left', x: 82, y: 24, w: 10, tilt: 8 },
 
-            { type: 'picture', id: 'cyber-ai-award', src: `${S}cyber-ai-award.jpg`, title: 'Innovation Award, Cyber AI Hackathon 2026', kind: 'print', page: 'right', x: 7, y: 27, w: 60, tilt: 2, label: 'Innovation Award, Cyber AI' },
-            { type: 'picture', id: 'sih-plaque', src: `${S}sih-plaque.jpg`, title: 'The judge plaque from Internal SIH 2026', kind: 'print', page: 'right', x: 64, y: 38, w: 30, tilt: 5 },
+            { type: 'picture', id: 'cyber-ai-award', src: `${S}cyber-ai-award.jpg`, title: 'Innovation Award, Cyber AI Hackathon 2026', kind: 'print', page: 'right', x: 7, y: 27, w: 60, tilt: 2, label: 'Innovation Award' },
+            { type: 'picture', id: 'sih-plaque', src: `${S}sih-plaque.jpg`, title: 'The judge plaque from Internal SIH 2026', kind: 'print', page: 'right', x: 66, y: 20, w: 29, tilt: 5 },
             { type: 'picture', id: 'sih-group', src: `${S}sih-group.jpg`, title: 'The judges at Internal Smart India Hackathon 2026', kind: 'print', page: 'right', x: 8, y: 88, w: 54, tilt: -3, label: 'SIH 2026 judge, 366 teams' },
             { type: 'receipt', title: 'wins', lines: ['NioHack, !!1st!!', 'PSB Series, !!2nd!!', 'Cyber AI, Innovation'], total: 'INR 3,00,000', page: 'right', x: 64, y: 96, w: 32, tilt: 4, size: 4.2 },
           ],
@@ -571,9 +571,9 @@ export const scrapbook: ScrapbookVolume = {
           subtitle: 'the ones that stuck with me',
           right: { title: 'Shows', subtitle: 'on repeat' },
           items: [
-            { type: 'picture', id: 'the-social-network', src: `${S}the-social-network.jpg`, title: 'The Social Network', note: 'David Fincher, 2010', kind: 'plain', page: 'left', x: 8, y: 27, w: 34, tilt: -3, label: 'The Social Network' },
+            { type: 'picture', id: 'the-social-network', src: `${S}the-social-network.jpg`, title: 'The Social Network', note: 'David Fincher, 2010', kind: 'plain', page: 'left', x: 8, y: 31, w: 34, tilt: -3, label: 'The Social Network' },
             { type: 'picture', id: 'anandi-gopal', src: `${S}anandi-gopal.jpg`, title: 'Anandi Gopal', note: 'Sameer Vidwans, 2019', kind: 'plain', page: 'left', x: 56, y: 32, w: 34, tilt: 4, label: 'Anandi Gopal' },
-            { type: 'picture', id: 'natsamrat', src: `${S}natsamrat.jpg`, title: 'Natsamrat', note: 'Mahesh Manjrekar, 2016', kind: 'plain', page: 'left', x: 30, y: 84, w: 34, tilt: -2, label: 'Natsamrat' },
+            { type: 'picture', id: 'natsamrat', src: `${S}natsamrat.jpg`, title: 'Natsamrat', note: 'Mahesh Manjrekar, 2016', kind: 'plain', page: 'left', x: 35, y: 90, w: 30, tilt: -2, label: 'Natsamrat' },
 
             { type: 'picture', id: 'mr-robot', src: `${S}mr-robot.jpg`, title: 'Mr. Robot', note: 'Sam Esmail, 2015–2019', kind: 'plain', page: 'right', x: 9, y: 27, w: 38, tilt: -4, label: 'Mr. Robot' },
             { type: 'picture', id: 'suits', src: `${S}suits.jpg`, title: 'Suits', note: 'Aaron Korsh, 2011–2019', kind: 'plain', page: 'right', x: 54, y: 38, w: 38, tilt: 3, label: 'Suits' },
