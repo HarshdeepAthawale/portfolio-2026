@@ -14,7 +14,7 @@ const markdownURL = Astro.url.pathname.startsWith('/404') ? null : new URL('inde
 const {
   title,
   description,
-  image = '/og-image.jpg',
+  image = '/og-image.jpg?v=3',
   type = 'website',
   publishedTime,
 } = Astro.props;
