@@ -223,6 +223,12 @@ const page = workPageHref(project.slug);
     width: 130%;
   }
 
+  /* The project's name always shows in the tile's corner, not only on hover */
+  .work-card__tile .tile__pill {
+    opacity: 1;
+    translate: 0 0;
+  }
+
   .work-card__open {
     position: absolute;
     inset: 0;
