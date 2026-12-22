@@ -470,7 +470,7 @@ export const scrapbook: ScrapbookVolume = {
             { type: 'doodle', shape: 'bolt', color: RED_PEN, page: 'left', x: 44, y: 120, w: 10, tilt: 6 },
 
             { type: 'text', text: "35+ reports, from __recon__ to a working **exploit chain**. Finding the bug is the easy part: proving impact, and a report a stranger can reproduce, is the craft.", page: 'right', x: 8, y: 26, w: 84, tilt: 0, size: 5.2 },
-            { type: 'picture', id: 'netflix-cover', src: `${S}netflix-cover.jpg`, title: "Hunting Netflix's Law Enforcement Portal", kind: 'print', page: 'right', x: 8, y: 70, w: 56, tilt: -3, label: 'the Netflix hunt', href: MEDIUM },
+            { type: 'picture', id: 'netflix-cover', src: `${S}netflix-cover.jpg`, title: "Hunting Netflix's Law Enforcement Portal", kind: 'print', page: 'right', x: 6, y: 68, w: 52, tilt: -3, label: 'the Netflix hunt', labelAt: 'left', href: MEDIUM },
             { type: 'receipt', title: 'programs', lines: ['Goldman Sachs', 'Adobe', 'Netflix', 'Anduril', 'Flipkart', 'Cloudflare', 'OPPO'], page: 'right', x: 62, y: 96, w: 34, tilt: 4, size: 4.4 },
           ],
         },
