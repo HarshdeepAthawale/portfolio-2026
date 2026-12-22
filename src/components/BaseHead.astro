@@ -1,0 +1,83 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+}
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// The page's Markdown copy, for AI agents (scripts/markdown-copies.mjs; the 404 page has none)
+const markdownURL = Astro.url.pathname.startsWith('/404') ? null : new URL('index.md', new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site));
+
+const {
+  title,
+  description,
+  image = '/og-image.jpg',
+  type = 'website',
+  publishedTime,
+} = Astro.props;
+
+const fullTitle = title === 'Home' ? 'Harshdeep Athawale - Security Engineer/Researcher' : `${title} | Harshdeep Athawale`;
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Always a night sky: dark controls and scrollbars from the start, and the browser's bar in
+     the sky's colour (the same near-black, #0a0a0e to #0c0a0d, in every theme) -->
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0b0a11" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Icons: my photo, as on the homepage (made from images/profile-glass.webp) -->
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<!-- Fonts, all self-hosted (global.css): Allo to read and for display, with tabular figures
+     for numbers (its regular weight preloaded, as the first screen is set in it); Permanent
+     Marker for the scrapbook's headings; Reenie Beanie for what is written by hand. Code
+     uses the system's monospace -->
+<link rel="preload" href="/fonts/allo/Allo-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalURL} />
+{markdownURL && <link rel="alternate" type="text/markdown" href={markdownURL} />}
+<!-- The site's index for AI agents (llms.txt v2: found by this link, not by guessing) -->
+<link rel="describedby" type="text/markdown" href="/llms.txt" />
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+<meta name="author" content="Harshdeep Athawale" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={Astro.url} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Harshdeep Athawale, Security Engineer/Researcher" />
+<meta property="og:site_name" content="Harshdeep Athawale" />
+
+{publishedTime && (
+  <meta property="article:published_time" content={publishedTime.toISOString()} />
+)}
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:title" content={fullTitle} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image:alt" content="Harshdeep Athawale, Security Engineer/Researcher" />
+
+<!-- Sitemap -->
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+

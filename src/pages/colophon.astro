@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Link from '@components/Link.astro';
+import ContentContainer from '@components/ContentContainer.astro';
+import ContentHeader from '@components/ContentHeader.astro';
+import Sheet from '@components/sheet/Sheet.astro';
+import SheetHeading from '@components/sheet/SheetHeading.astro';
+import { getEntry } from 'astro:content';
+
+const page = await getEntry('pages', 'colophon');
+const { Content } = await page.render();
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <Sheet>
+    <ContentContainer>
+      <article class="prose">
+        <ContentHeader title={page.data.title} note="how it's made" />
+        <Content components={{ a: Link, h2: SheetHeading }} />
+      </article>
+    </ContentContainer>
+  </Sheet>
+</BaseLayout>

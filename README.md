@@ -1,18 +1,28 @@
-# Harshdeep Athawale - Portfolio
+# harshdeepathawale.in
 
-My personal site, built to feel like the Minecraft title screen. Pick a menu option to see where I've worked, what I've built, what I'm learning, and what I write about.
+My personal site: a night sky with clouds, a short intro, my work, and a scrapbook that holds the rest (who I am, the bugs I've found, where I've worked, what I've built, hackathons and badges, writing, films and music).
 
-I'm a security researcher and Computer Engineering student at Thapar. Most of my time goes into finding bugs in real systems and building tools to stop them.
+It's built with Astro, React and Tailwind CSS, and served from Cloudflare.
 
-## Running it
+## Run it
+
+You need Node 23.6 or later and pnpm.
 
 ```bash
-npm install
-npm run dev -- --port 3001
+pnpm install
+pnpm dev
 ```
 
-Then open http://localhost:3001.
+The site runs at http://localhost:4321. Before deploying, run `pnpm check` for the types and `pnpm build` for the build.
 
----
+## Deploy
 
-Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+```bash
+pnpm build && pnpm exec wrangler deploy
+```
+
+This publishes `dist/` to the `harshdeepathawale` Cloudflare worker, on harshdeepathawale.in and www.harshdeepathawale.in (`wrangler.jsonc`). The visit counter and Spotify workers are in `serverless/`; their addresses go in `.env` as `PUBLIC_VISITORS_URL` and `PUBLIC_SPOTIFY_URL`.
+
+## Licence
+
+The code is under the MIT licence: see [`LICENSE`](LICENSE). The words and photos here are mine. Fonts keep their own licences, in `public/fonts/`. Brand names and logos belong to their owners.

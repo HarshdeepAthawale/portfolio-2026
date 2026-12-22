@@ -1,0 +1,12 @@
+---
+/** Holds a page's opening content (its heading and intro) in the reading column */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['column', className]}>
+  <slot />
+</div>

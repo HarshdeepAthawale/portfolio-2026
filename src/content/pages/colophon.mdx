@@ -1,0 +1,66 @@
+---
+title: colophon
+description: How this site is built, from the framework and the scrapbook to the fonts, skies, data, hosting and licences.
+---
+
+## Stack
+
+- **Astro** — Static site framework, with view transitions between pages
+- **React 19** — The interactive parts: the scrapbook, what's playing and the glass panel
+- **Tailwind CSS v4** — Styling, with plain CSS beside it
+- **MDX** — Content
+- **TypeScript** — Type safety
+- **Three.js** — Models the crates, saved as pictures
+- **Cloudflare Workers** — Serverless APIs (Spotify, the visit counter, Markdown for agents)
+
+## The scrapbook
+
+Most of the site is one book on the homepage: who I am, the bugs I've found, where I've worked, what I've built, hackathons and badges, my writing and the films I like. Its leaves turn in CSS 3D. Each paper page bends as it turns, on a small spring written for it. Every page has its own address, so a link can open the book at that page.
+
+The writing in it is set in a handwriting font, each word a little off its line. The paper's colours come from a poster, Japanese Wine Day by E. Richter.
+
+## Typography
+
+- **Allo** — Body text, numbers and labels, and its rounded bold for titles
+- **Permanent Marker** — The scrapbook's headings and index tabs
+- **Reenie Beanie** — Handwriting, in the scrapbook and in notes around the site
+
+All three are served from this site, not from a font service.
+
+## Colours
+
+The page is a night sky with clouds. It has six themes: Halo (the default), Night, Deep Blue, Aurora, Ember and Dusk. The sparkle on the clouds opens them, and the one you pick is kept for your next visit.
+
+Text is `#ededed` on every theme. There is no accent colour: links stand out by weight and an underline.
+
+## Data
+
+- **Weather** — The weather in Nagpur, from [Open-Meteo](https://open-meteo.com)
+- **Music** — What I'm listening to, from Spotify, through a Cloudflare Worker: it shows under the weather while something plays
+- **Visits** — A count on the homepage, through a Cloudflare Worker: one per browser session. It keeps the total and the last visitor's city and country, nothing else: no IP address, no cookie, no history
+
+## Photo credits
+
+The Nagpur pages use these photos, each still its photographer's:
+
+- Deekshabhoomi at sunset, and the bridge at night: found online, photographers unknown
+- The Dr Keshav Baliram Hedgewar flyover: IANS, via [Social News XYZ](https://www.socialnews.xyz/2026/09/19/nagpur-dr-keshav-baliram-hedgewar-flyover-inaugurated-gallery/)
+- Ambazari Lake at sunset: Dr Vallabh Kulkarni
+- Nagpur oranges: Ranjithkumar Murugesan, [CC0](https://commons.wikimedia.org/wiki/File:NAGPUR_ORANGE.jpg)
+- Dragon Palace Temple: Dragonpalacetemple, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Dragon_Palace_Temple.jpg)
+- Tiger at Tadoba: Rohit Sharma, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Bengal_tiger_at_Tadoba_Andhari_Tiger_Reserve,_Maharashtra,_India.jpg)
+- The Nagpur map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, recoloured
+
+## Hosting
+
+Static site and serverless functions on [Cloudflare Workers](https://workers.cloudflare.com).
+
+For AI agents, each page has a Markdown copy: add `index.md` to a page's address.
+
+## Licence
+
+The code is under the MIT licence. The words and photos are mine, apart from the Nagpur photos credited above.
+
+The fonts keep their own licences: Allo, by Josh Puckett, and Reenie Beanie, by James Grieshaber, under the [SIL Open Font License](https://openfontlicense.org); Permanent Marker, by Font Diner, under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+The glass panels use [liquid-glass](https://github.com/bilalgursen/liquid-glass), by bilalgursen on GitHub, under the MIT licence.
