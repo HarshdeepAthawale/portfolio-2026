@@ -609,8 +609,7 @@ export const scrapbook: ScrapbookVolume = {
           title: 'Nagpur',
           subtitle: 'home, the orange city',
           items: [
-            { type: 'marker', color: BLUE, page: 'left', x: 6, y: 33, w: 84, ratio: 0.9, strokes: 12, seed: 14, tilt: 1 },
-            { type: 'picture', id: 'nagpur-map', src: `${S}nagpur/map.png`, title: 'Nagpur', note: 'Zero Mile, the middle of the map', kind: 'plain', page: 'left', x: 10.5, y: 39, w: 71, tilt: -2 },
+            { type: 'picture', id: 'nagpur-map', src: `${S}nagpur/map.png`, title: 'Nagpur', note: 'Zero Mile, the middle of the map', kind: 'print', page: 'left', x: 9, y: 37, w: 74, tilt: -2 },
             { type: 'tape', pattern: 'plain', color: MASKING, page: 'left', x: 2, y: 40, w: 26, tilt: -32 },
             { type: 'picture', id: 'nagpur-sign', src: `${S}nagpur/sign.png`, title: 'Nagpur.', kind: 'cutout', page: 'left', x: 50, y: 95, w: 42, tilt: 3 },
             { type: 'picture', id: 'orange-city', src: `${S}nagpur/orange-city.png`, title: 'Orange City', kind: 'cutout', page: 'left', x: 64, y: 27, w: 31, tilt: 14 },
