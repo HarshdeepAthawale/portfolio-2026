@@ -427,7 +427,7 @@ export const scrapbook: ScrapbookVolume = {
           subtitle: "the bugs I'm proudest of",
           right: { title: 'Tech stack', subtitle: 'what I break and build with' },
           items: [
-            { type: 'receipt', title: 'reported', lines: ['Red Bull, GraphQL, !!CVSS 9.1!!', 'Netflix, auth bypass, !!CVSS 8.6!!', 'Anduril, subdomain takeover, 8.2', 'NVIDIA, subdomain takeover, 7.5', 'Coca-Cola, 892 staff records', 'Flipkart, OAuth secrets in source maps', 'Goldman Sachs, WAF bypass'], total: '35+ reports', page: 'left', x: 5.5, y: 28, w: 62, tilt: -2, size: 4.4 },
+            { type: 'receipt', title: 'reported', lines: ['Red Bull, GraphQL PII, !!CVSS 9.1!!', 'Netflix, auth bypass, !!CVSS 8.6!!', 'Coca-Cola, 892 employees\' PII', '+ write access to prod DB', 'Anduril, subdomain takeover, 8.2', 'NVIDIA, subdomain takeover, 7.5'], total: '35+ reports', page: 'left', x: 5.5, y: 28, w: 62, tilt: -2, size: 4.4 },
             { type: 'logo', brand: 'redbull', name: 'Red Bull', look: 'round', page: 'left', x: 72, y: 30, w: 14, tilt: 6 },
             { type: 'logo', brand: 'netflix', name: 'Netflix', look: 'square', page: 'left', x: 80, y: 47, w: 12, tilt: -5 },
             { type: 'logo', brand: 'nvidia', name: 'NVIDIA', look: 'cut', page: 'left', x: 71, y: 61, w: 13, tilt: 4 },

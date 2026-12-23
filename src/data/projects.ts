@@ -137,7 +137,7 @@ export const companies: Company[] = [
     years: 'Dec 2025 – now',
     url: 'https://hackerone.com/',
     about:
-      '35+ vulnerability reports, from recon to a working exploit chain: a critical (CVSS 9.1) unauthenticated GraphQL flaw at Red Bull, an auth bypass (CVSS 8.6) on Netflix\'s Law Enforcement Portal, an unauthenticated Coca-Cola API exposing 892 staff records with write access to production, subdomain takeovers at NVIDIA and Anduril, a build-pipeline RCE, and a Goldman Sachs WAF bypass reaching admin routes.',
+      '35+ vulnerability reports, from recon to a working exploit chain: a critical GraphQL flaw at Red Bull (CVSS 9.1) exposing employee PII, an auth bypass in Netflix\'s Law Enforcement Portal (CVSS 8.6), a Coca-Cola API exposing 892 employees\' PII with write access to a production database, and subdomain takeovers at Anduril (CVSS 8.2) and NVIDIA (CVSS 7.5).',
     named: [
       { label: 'Programs reported to', items: ['Red Bull', 'Netflix', 'Goldman Sachs', 'Adobe', 'NVIDIA', 'Anduril', 'Flipkart', 'Coca-Cola', 'Cloudflare', 'OPPO'] },
     ],
