@@ -1,0 +1,85 @@
+---
+/**
+ * The findings I write up (data/findings.ts), each a row: the company and what it was, what
+ * it let someone do, and its severity; each opens its write-up at /findings/<slug>/.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ContentContainer from '@components/ContentContainer.astro';
+import ContentHeader from '@components/ContentHeader.astro';
+import Sheet from '@components/sheet/Sheet.astro';
+import SheetSection from '@components/sheet/SheetSection.astro';
+import { findings, findingHref } from '@/data/findings';
+---
+
+<BaseLayout title="findings" description="Write-ups of the bugs Harshdeep Athawale is proudest of: Red Bull, Netflix, Coca-Cola, Anduril, NVIDIA and Superdrug.">
+  <Sheet>
+    <ContentContainer>
+      <ContentHeader title="findings" note="the bugs I'm proudest of" />
+    </ContentContainer>
+
+    <SheetSection title="Write-ups" id="write-ups">
+      <p slot="aside">all fixed</p>
+      <ul class="findings">
+        {
+          findings.map((finding) => (
+            <li>
+              <a class="finding-row" href={findingHref(finding.slug)}>
+                <span class="finding-row__head">
+                  <span class="finding-row__title">{finding.title}</span>
+                  <span class="tag">{finding.cvss ? `${finding.severity} · ${finding.cvss}` : finding.severity}</span>
+                </span>
+                <span class="finding-row__summary">{finding.summary}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </SheetSection>
+  </Sheet>
+</BaseLayout>
+
+<style>
+  .findings {
+    display: grid;
+    gap: 8px;
+  }
+
+  /* Each a quiet card, lighter under the pointer */
+  .finding-row {
+    display: grid;
+    gap: 6px;
+    padding: 16px;
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--color-card) 50%, transparent);
+    transition: background-color 200ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .finding-row:hover {
+      background: color-mix(in srgb, var(--color-card) 85%, transparent);
+    }
+  }
+
+  .finding-row:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  .finding-row__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .finding-row__title {
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+
+  .finding-row__summary {
+    line-height: 22px;
+    color: var(--color-muted-foreground);
+  }
+</style>

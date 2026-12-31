@@ -55,6 +55,9 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
           }
         </p>
         <p>{now.about}</p>
+        <p>
+          <a class="text-link" href="/findings/">Read the write-ups<span class="text-link__arrow" aria-hidden="true">→</span></a>
+        </p>
 
         {
           now.named && (

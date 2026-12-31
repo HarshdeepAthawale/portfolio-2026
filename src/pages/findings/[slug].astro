@@ -1,0 +1,226 @@
+---
+/**
+ * One finding's write-up (data/findings.ts), opened from its sticker on the scrapbook's
+ * Findings page or the list at /findings/. Laid out as a project's page: its name on a
+ * sticker, what it let someone do, its facts as quiet columns, then the story in sections
+ * at reading width, and previous and next as grain buttons.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CrateSticker from '@components/sandbox/CrateSticker.astro';
+import Sheet from '@components/sheet/Sheet.astro';
+import { findings, findingHref, type Finding } from '@/data/findings';
+
+export function getStaticPaths() {
+  return findings.map((finding, i) => ({
+    params: { slug: finding.slug },
+    props: {
+      finding,
+      previous: findings[(i - 1 + findings.length) % findings.length],
+      next: findings[(i + 1) % findings.length],
+    },
+  }));
+}
+
+interface Props {
+  finding: Finding;
+  previous: Finding;
+  next: Finding;
+}
+
+const { finding, previous, next } = Astro.props;
+
+const facts = [
+  { label: 'Severity', value: finding.cvss ? `${finding.severity} · CVSS ${finding.cvss}` : finding.severity },
+  { label: 'Type', value: finding.kind },
+  finding.platform ? { label: 'Reported on', value: finding.platform } : undefined,
+  { label: 'Year', value: finding.year },
+  { label: 'Status', value: finding.status },
+].filter((fact): fact is { label: string; value: string } => Boolean(fact));
+
+const sticker = { id: `finding-${finding.slug}`, label: finding.company, description: finding.kind, tilt: (finding.slug.length % 5) - 2 };
+---
+
+<BaseLayout title={finding.title} description={finding.summary} parent={{ href: '/findings/', label: 'Findings' }}>
+  <Sheet>
+    <article class="finding column">
+      <header class="finding__top">
+        <h1 class="sr-only">{finding.title}</h1>
+        <span class="finding__sticker reveal" aria-hidden="true">
+          <CrateSticker crate={sticker} />
+        </span>
+        <p class="finding__summary reveal" style="--reveal-index: 1">{finding.summary}</p>
+        <dl class="finding__facts reveal" style="--reveal-index: 2">
+          {
+            facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </header>
+
+      <div class="finding__body">
+        {
+          finding.sections.map((section) => (
+            <section class="finding__section">
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {section.list && (
+                <ul>
+                  {section.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+        <p class="finding__note">Fixed, and written so nobody can replay it: no live hosts, endpoints, keys or anyone’s data.</p>
+      </div>
+
+      <footer class="finding__actions">
+        {
+          finding.more && (
+            <a class="grain-button" href={finding.more.url} target="_blank" rel="noopener noreferrer">
+              {finding.more.label}
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          )
+        }
+        <nav class="finding__pager" aria-label="Other findings">
+          <a class="grain-button grain-button--icon" href={findingHref(previous.slug)} aria-label={`Previous: ${previous.title}`} title={previous.title}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </a>
+          <a class="grain-button grain-button--icon" href={findingHref(next.slug)} aria-label={`Next: ${next.title}`} title={next.title}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </Sheet>
+</BaseLayout>
+
+<style>
+  .finding {
+    padding-bottom: 64px;
+  }
+
+  .finding__top {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  /* The sticker: as big as a project's, hanging a little off the edge */
+  .finding__sticker {
+    display: block;
+    justify-self: start;
+    margin-inline-start: -4px;
+    font-size: clamp(1.2rem, 0.95rem + 1.1vw, 1.6rem);
+  }
+
+  .finding__summary {
+    font-size: 18px;
+    line-height: 29px;
+    color: var(--color-foreground);
+    text-wrap: pretty;
+  }
+
+  /* The facts: quiet columns, a small muted label over each value */
+  .finding__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+
+  .finding__facts div {
+    display: grid;
+    gap: 2px;
+  }
+
+  .finding__facts dt {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-muted-foreground);
+  }
+
+  .finding__facts dd {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .finding__body {
+    display: grid;
+    gap: 32px;
+  }
+
+  .finding__section {
+    display: grid;
+    gap: 12px;
+  }
+
+  /* Each part's heading in marker, as the site's section titles */
+  .finding__section h2 {
+    font-family: var(--font-marker);
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--color-foreground);
+  }
+
+  .finding__section p,
+  .finding__section li {
+    font-size: 17px;
+    line-height: 28px;
+    color: var(--color-muted-foreground);
+    text-wrap: pretty;
+  }
+
+  .finding__section ul {
+    display: grid;
+    gap: 6px;
+    padding-inline-start: 20px;
+    list-style: disc;
+  }
+
+  .finding__note {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-muted-foreground);
+  }
+
+  .finding__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 40px;
+    font-size: 14px;
+  }
+
+  .finding__pager {
+    display: flex;
+    gap: 6px;
+    margin-inline-start: auto;
+  }
+
+  .finding svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
